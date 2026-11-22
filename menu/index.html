@@ -4,6 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Jamin Gold — Digital QR Menu</title>
+
+    <!-- Google Analytics 4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-JCG3YPB09P"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-JCG3YPB09P');
+
+        function trackMenuEvent(eventName, params = {}) {
+            if (typeof gtag === 'function') {
+                gtag('event', eventName, params);
+            }
+        }
+    </script>
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter & Playfair Display -->
@@ -178,9 +194,17 @@
     </main>
 
     <!-- Footer -->
-    <footer class="max-w-3xl w-full mx-auto px-4 sm:px-6 mt-12 pt-6 border-t border-white/10 dark:border-white/10 light:border-slate-200 text-center text-xs text-slate-500 space-y-1">
-        <p id="footer-address-text" class="text-slate-600 dark:text-slate-400 font-medium">5b Catternach Street, GRA, Enugu</p>
-        <p id="footer-venue-text">© 2026 Jamin Golden Hotel. Prices in Nigerian Naira (₦).</p>
+    <footer class="max-w-3xl w-full mx-auto px-4 sm:px-6 mt-12 pt-6 border-t border-white/10 dark:border-white/10 light:border-slate-200 text-center text-xs text-slate-500 space-y-3">
+        <div>
+            <button onclick="openSuggestionModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gold/15 hover:bg-gold/25 text-gold border border-gold/35 font-semibold transition">
+                <i data-lucide="message-square-plus" class="w-4 h-4"></i>
+                <span>Share a Suggestion via WhatsApp</span>
+            </button>
+        </div>
+        <div class="space-y-1">
+            <p id="footer-address-text" class="text-slate-600 dark:text-slate-400 font-medium">5b Catternach Street, GRA, Enugu</p>
+            <p id="footer-venue-text">© 2026 Jamin Golden Hotel. Prices in Nigerian Naira (₦).</p>
+        </div>
     </footer>
 
     <!-- Floating Bill Estimator Bar -->
@@ -248,6 +272,63 @@
                     </button>
                 </div>
                 <button onclick="clearCart()" class="w-full py-1.5 text-xs text-slate-500 hover:text-rose-500 transition">Clear Selection</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Customer Suggestion Modal -->
+    <div id="suggestion-modal" class="fixed inset-0 z-50 hidden">
+        <div onclick="closeSuggestionModal()" class="absolute inset-0 bg-black/75 backdrop-blur-sm transition-opacity"></div>
+        <div class="relative z-10 max-w-lg mx-auto my-8 sm:my-14 px-4">
+            <div class="bg-white dark:bg-charcoal border border-gold/40 rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4">
+                <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-white/10">
+                    <div>
+                        <h3 class="font-serif text-xl font-bold text-slate-900 dark:text-white">Share a Suggestion</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Tell us how we can improve our menu, items, or service</p>
+                    </div>
+                    <button onclick="closeSuggestionModal()" class="p-2 rounded-full bg-slate-100 dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-white/10 text-slate-700 dark:text-slate-300">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <form id="suggestion-form" onsubmit="sendSuggestionWhatsApp(event)" class="space-y-3.5">
+                    <div>
+                        <label for="suggestion-topic" class="block text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Topic</label>
+                        <select id="suggestion-topic" class="w-full bg-slate-100 dark:bg-obsidian border border-slate-300 dark:border-white/15 focus:border-gold rounded-xl px-3 py-2.5 text-sm text-slate-900 dark:text-white outline-none">
+                            <option value="Menu & Pricing">Menu & Pricing</option>
+                            <option value="Drinks & Kitchen">Drinks & Kitchen</option>
+                            <option value="Mini-Mart">Mini-Mart</option>
+                            <option value="Service & Ambience">Service & Ambience</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label for="suggestion-name" class="block text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Your Name (Optional)</label>
+                            <input type="text" id="suggestion-name" placeholder="e.g. Chidi" class="w-full bg-slate-100 dark:bg-obsidian border border-slate-300 dark:border-white/15 focus:border-gold rounded-xl px-3 py-2 text-sm text-slate-900 dark:text-white outline-none">
+                        </div>
+                        <div>
+                            <label for="suggestion-location" class="block text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Table / Room (Optional)</label>
+                            <input type="text" id="suggestion-location" placeholder="e.g. Pool Bar or Room 8" class="w-full bg-slate-100 dark:bg-obsidian border border-slate-300 dark:border-white/15 focus:border-gold rounded-xl px-3 py-2 text-sm text-slate-900 dark:text-white outline-none">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="suggestion-message" class="block text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Your Suggestion *</label>
+                        <textarea id="suggestion-message" rows="4" required placeholder="Share an item you'd like added or feedback for our team..." class="w-full bg-slate-100 dark:bg-obsidian border border-slate-300 dark:border-white/15 focus:border-gold rounded-xl px-3 py-2.5 text-sm text-slate-900 dark:text-white outline-none resize-none"></textarea>
+                    </div>
+
+                    <div class="flex items-center justify-end gap-2.5 pt-1">
+                        <button type="button" onclick="closeSuggestionModal()" class="py-2.5 px-4 rounded-xl bg-slate-200 dark:bg-white/10 hover:bg-slate-300 dark:hover:bg-white/15 text-slate-900 dark:text-white text-xs sm:text-sm font-semibold transition">
+                            Cancel
+                        </button>
+                        <button type="submit" class="py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition shadow-lg shadow-emerald-900/30">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                            <span>Send via WhatsApp</span>
+                        </button>
+                    </div>
+                </form>
             </div>
         </div>
     </div>
@@ -587,8 +668,8 @@
                     image: "https://i.postimg.cc/wB7Xk43z/images(39).jpg", desc: "Rich coconut rice served with protein."
                 },
                 {
-                    id: "k5", category: "kitchen", name: "Rice & stew only", price: 3000, badge: "Kitchen",
-                    image: "https://i.postimg.cc/9fsyHvCc/Screenshot-20261117-142038.jpg", desc: "Plain rice with local stew."
+                    id: "k5", category: "kitchen", name: "Rice only", price: 3000, badge: "Kitchen",
+                    image: "https://i.postimg.cc/761D7w99/images(149).jpg", desc: "Plain rice."
                 },
                 {
                     id: "k6", category: "kitchen", name: "oha, okro & bitter leaf soup with any protein of your choice (chicken, goat meat, beef, dry fish, cat fish)", price: 7000, badge: "Traditional",
@@ -947,13 +1028,14 @@
             ]
         };
 
-        let menuData = JSON.parse(localStorage.getItem('jamin_gold_menu_v10')) || structuredClone(DEFAULT_DATA);
+        let menuData = JSON.parse(localStorage.getItem('jamin_gold_menu_v13')) || structuredClone(DEFAULT_DATA);
         menuData.venue.whatsapp = "2349058865533";
         menuData.venue.address = "5b Catternach Street, GRA, Enugu";
         let cart = JSON.parse(localStorage.getItem('jamin_gold_cart_v4')) || {};
         let activeCategory = 'home'; // 'home', 'drinks', 'kitchen', 'minimart'
         let activeSubcat = 'all';    // 'all' or specific subcat ID
         let searchQuery = '';
+        let searchTrackTimer = null;
         let currentTheme = localStorage.getItem('jamin_gold_theme') || 'dark';
 
         function pushNavHistory(catId, subId, modalType = null) {
@@ -979,7 +1061,9 @@
         }
 
         function toggleTheme() {
-            setTheme(currentTheme === 'dark' ? 'light' : 'dark');
+            const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            setTheme(nextTheme);
+            trackMenuEvent('toggle_theme', { theme_mode: nextTheme });
         }
 
         function formatNaira(amount) {
@@ -987,7 +1071,7 @@
         }
 
         function persistData() {
-            localStorage.setItem('jamin_gold_menu_v10', JSON.stringify(menuData));
+            localStorage.setItem('jamin_gold_menu_v13', JSON.stringify(menuData));
         }
         function persistCart() {
             localStorage.setItem('jamin_gold_cart_v4', JSON.stringify(cart));
@@ -1128,13 +1212,11 @@
                     // Otherwise (or if Kitchen / subcat selected / searching), display items
                     const targetSubcats = hasSubcats ? subcats.filter(s => {
                         if (q) {
-                            // Only include subcategories that actually contain items matching the search query
                             return menuData.items.some(item => item.category === cat.id && item.subcat === s.id && (item.name.toLowerCase().includes(q) || (item.desc && item.desc.toLowerCase().includes(q))));
                         }
                         return activeSubcat === s.id;
                     }) : [{ id: 'all', title: cat.title }];
 
-                    // If searching and no subcategories match in this category, skip
                     if (q && targetSubcats.length === 0) return '';
 
                     const subcatSectionsHTML = targetSubcats.map(sub => {
@@ -1238,6 +1320,10 @@
             activeSubcat = 'all';
             if (!skipHistory && changed) {
                 pushNavHistory(activeCategory, activeSubcat);
+                trackMenuEvent('view_menu_section', {
+                    menu_category: catId,
+                    menu_subcategory: 'all'
+                });
             }
             renderCategories();
             renderMenu();
@@ -1250,6 +1336,10 @@
             activeSubcat = subId;
             if (!skipHistory && changed) {
                 pushNavHistory(activeCategory, activeSubcat);
+                trackMenuEvent('view_menu_section', {
+                    menu_category: catId,
+                    menu_subcategory: subId
+                });
             }
             renderCategories();
             renderMenu();
@@ -1288,13 +1378,30 @@
         function updateCart(itemId, delta) {
             const current = cart[itemId] || 0;
             const next = current + delta;
+            const item = menuData.items.find(i => i.id === itemId);
+
             if (next <= 0) {
                 delete cart[itemId];
+                if (item) {
+                    trackMenuEvent('remove_from_cart', {
+                        currency: 'NGN',
+                        value: item.price,
+                        menu_category: item.category,
+                        menu_subcategory: item.subcat || 'general',
+                        items: [{ item_id: item.id, item_name: item.name, price: item.price, quantity: 1 }]
+                    });
+                }
             } else {
                 cart[itemId] = next;
-                if (delta > 0 && current === 0) {
-                    const item = menuData.items.find(i => i.id === itemId);
-                    if (item) showToast(`Added ${item.name} to bill`);
+                if (delta > 0 && item) {
+                    if (current === 0) showToast(`Added ${item.name} to bill`);
+                    trackMenuEvent('add_to_cart', {
+                        currency: 'NGN',
+                        value: item.price,
+                        menu_category: item.category,
+                        menu_subcategory: item.subcat || 'general',
+                        items: [{ item_id: item.id, item_name: item.name, price: item.price, quantity: 1 }]
+                    });
                 }
             }
             persistCart();
@@ -1362,10 +1469,17 @@
 
         function openCartDrawer() {
             updateCartUI();
+            const { totalQty, totalPrice, lines } = getCartSummary();
             const modal = document.getElementById('cart-modal');
             if (modal.classList.contains('hidden')) {
                 modal.classList.remove('hidden');
                 pushNavHistory(activeCategory, activeSubcat, 'cart');
+                trackMenuEvent('begin_checkout', {
+                    currency: 'NGN',
+                    value: totalPrice,
+                    item_count: totalQty,
+                    items: lines.map(l => ({ item_id: l.item.id, item_name: l.item.name, price: l.item.price, quantity: l.qty }))
+                });
             }
         }
         function closeCartDrawer(fromPopstate = false) {
@@ -1382,6 +1496,67 @@
             renderMenu();
             updateCartUI();
             showToast('Table order cleared');
+        }
+
+        // Customer Suggestion via WhatsApp
+        function openSuggestionModal() {
+            const modal = document.getElementById('suggestion-modal');
+            if (modal.classList.contains('hidden')) {
+                modal.classList.remove('hidden');
+                pushNavHistory(activeCategory, activeSubcat, 'suggestion');
+                trackMenuEvent('open_suggestion_modal', {
+                    menu_category: activeCategory
+                });
+                lucide.createIcons();
+            }
+        }
+
+        function closeSuggestionModal(fromPopstate = false) {
+            const modal = document.getElementById('suggestion-modal');
+            if (modal.classList.contains('hidden')) return;
+            modal.classList.add('hidden');
+            if (!fromPopstate && window.history.state && window.history.state.modalType === 'suggestion') {
+                window.history.back();
+            }
+        }
+
+        function buildSuggestionMessage(topic, guestName, location, message) {
+            let msg = `*CUSTOMER SUGGESTION — ${menuData.venue.name.toUpperCase()}*\n`;
+            msg += `Venue: *${menuData.venue.address}*\n`;
+            msg += `Topic: *${topic}*\n`;
+            if (guestName) msg += `Guest: *${guestName}*\n`;
+            if (location) msg += `Table / Room: *${location}*\n`;
+            msg += `------------------------------\n`;
+            msg += `${message}`;
+            return msg;
+        }
+
+        function sendSuggestionWhatsApp(event) {
+            event.preventDefault();
+            const topic = document.getElementById('suggestion-topic').value;
+            const guestName = document.getElementById('suggestion-name').value.trim();
+            const location = document.getElementById('suggestion-location').value.trim();
+            const message = document.getElementById('suggestion-message').value.trim();
+
+            if (!message) {
+                showToast('Please enter your suggestion first', 'error');
+                return;
+            }
+
+            trackMenuEvent('customer_suggestion_submit', {
+                suggestion_topic: topic,
+                table_location: location || 'Not specified'
+            });
+
+            const text = buildSuggestionMessage(topic, guestName, location, message);
+            const phone = (menuData.venue.whatsapp || '').replace(/\D/g, '');
+            const encoded = encodeURIComponent(text);
+            const url = phone ? `https://wa.me/${phone}?text=${encoded}` : `https://wa.me/?text=${encoded}`;
+
+            document.getElementById('suggestion-message').value = '';
+            closeSuggestionModal();
+            showToast('Opening WhatsApp with your suggestion...');
+            window.open(url, '_blank');
         }
 
         function buildOrderMessage() {
@@ -1615,6 +1790,7 @@
 
             const decoded = decodeShortReceiptLink(token);
             if (!decoded || decoded.tampered) {
+                trackMenuEvent('view_locked_receipt', { receipt_status: 'tampered' });
                 badge.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-500/15 text-rose-500 border border-rose-500/30 flex items-center gap-1';
                 badge.innerHTML = `<i data-lucide="shield-alert" class="w-3.5 h-3.5"></i> INVALID OR TAMPERED LINK`;
                 imgContainer.innerHTML = `
@@ -1628,6 +1804,12 @@
                 return;
             }
 
+            trackMenuEvent('view_locked_receipt', {
+                receipt_status: 'verified',
+                table_location: decoded.tableNo,
+                value: decoded.totalPrice,
+                currency: 'NGN'
+            });
             renderOfficialReceiptImage(decoded);
             lucide.createIcons();
         }
@@ -1644,6 +1826,8 @@
         }
 
         function copyOrderSummary() {
+            const { totalQty, totalPrice } = getCartSummary();
+            const tableNo = document.getElementById('table-number-input').value.trim() || 'Not specified';
             const text = buildOrderMessage();
             const temp = document.createElement('textarea');
             temp.value = text;
@@ -1652,6 +1836,12 @@
             try {
                 document.execCommand('copy');
                 showToast('Bill copied to clipboard!');
+                trackMenuEvent('copy_order_bill', {
+                    currency: 'NGN',
+                    value: totalPrice,
+                    item_count: totalQty,
+                    table_location: tableNo
+                });
             } catch (err) {
                 showToast('Could not copy', 'error');
             }
@@ -1659,8 +1849,17 @@
         }
 
         function sendOrderWhatsApp() {
-            const { lines } = getCartSummary();
+            const { totalQty, totalPrice, lines } = getCartSummary();
             if (lines.length === 0) return;
+
+            const tableNo = document.getElementById('table-number-input').value.trim() || 'Not specified';
+            trackMenuEvent('whatsapp_order_submit', {
+                currency: 'NGN',
+                value: totalPrice,
+                item_count: totalQty,
+                table_location: tableNo,
+                items: lines.map(l => ({ item_id: l.item.id, item_name: l.item.name, price: l.item.price, quantity: l.qty }))
+            });
 
             const msg = buildOrderMessage();
             const phone = (menuData.venue.whatsapp || '').replace(/\D/g, '');
@@ -1671,10 +1870,15 @@
 
         window.addEventListener('popstate', (event) => {
             const cartModal = document.getElementById('cart-modal');
+            const suggestionModal = document.getElementById('suggestion-modal');
             const receiptModal = document.getElementById('receipt-viewer-modal');
 
             if (!receiptModal.classList.contains('hidden')) {
                 closeReceiptViewer(true);
+                return;
+            }
+            if (!suggestionModal.classList.contains('hidden')) {
+                closeSuggestionModal(true);
                 return;
             }
             if (!cartModal.classList.contains('hidden')) {
@@ -1709,6 +1913,14 @@
                 searchQuery = e.target.value;
                 clearBtn.classList.toggle('hidden', !searchQuery);
                 renderMenu();
+
+                clearTimeout(searchTrackTimer);
+                const term = searchQuery.trim();
+                if (term.length >= 2) {
+                    searchTrackTimer = setTimeout(() => {
+                        trackMenuEvent('menu_search', { search_term: term.toLowerCase() });
+                    }, 900);
+                }
             });
 
             clearBtn.addEventListener('click', () => {
