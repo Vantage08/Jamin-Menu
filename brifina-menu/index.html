@@ -183,6 +183,28 @@
             <button onclick="resetSearch()" class="mt-4 px-4 py-2 rounded-xl bg-gold text-obsidian text-xs font-semibold">Clear Search</button>
         </div>
 
+        <!-- Guest Suggestion Box -->
+        <section id="suggestion-section" class="glass-card rounded-2xl p-5 sm:p-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="space-y-1">
+                    <div class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-gold">
+                        <i data-lucide="message-square-plus" class="w-3.5 h-3.5"></i>
+                        <span>Guest Feedback</span>
+                    </div>
+                    <h2 class="font-serif text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
+                        Have a Suggestion or Request?
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+                        Share a drink, dish, or lounge idea directly with our team on WhatsApp.
+                    </p>
+                </div>
+                <button onclick="openSuggestionModal()" class="shrink-0 px-4 py-2.5 rounded-xl bg-gold hover:bg-gold-light text-obsidian text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition shadow-md cursor-pointer">
+                    <i data-lucide="send" class="w-4 h-4"></i>
+                    <span>Send Suggestion</span>
+                </button>
+            </div>
+        </section>
+
     </main>
 
     <!-- Footer -->
@@ -191,8 +213,53 @@
         <p id="footer-venue-text">© 2026 Brifina Garden — Jamin Golden Hotel. Prices in Nigerian Naira (₦).</p>
     </footer>
 
+    <!-- Guest Suggestion Modal -->
+    <div id="suggestion-modal" class="fixed inset-0 z-50 hidden">
+        <div onclick="closeSuggestionModal()" class="absolute inset-0 bg-black/75 backdrop-blur-sm transition-opacity"></div>
+        <div class="relative z-10 max-w-md mx-auto my-10 sm:my-16 px-4">
+            <div class="bg-white dark:bg-charcoal border border-gold/40 rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4">
+                <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-white/10">
+                    <div>
+                        <h3 class="font-serif text-xl font-bold text-slate-900 dark:text-white">Guest Suggestion</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Sent via WhatsApp to Brifina Garden</p>
+                    </div>
+                    <button onclick="closeSuggestionModal()" class="p-2 rounded-full bg-slate-100 dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-white/10 text-slate-700 dark:text-slate-300">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <form id="suggestion-form" onsubmit="submitSuggestionWhatsApp(event)" class="space-y-3">
+                    <div>
+                        <label for="guest-name-input" class="block text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Your Name (Optional)</label>
+                        <input type="text" id="guest-name-input" placeholder="e.g. Chinedu" class="w-full bg-slate-100 dark:bg-obsidian border border-slate-300 dark:border-white/15 focus:border-gold rounded-xl px-3.5 py-2.5 text-sm text-slate-900 dark:text-white outline-none">
+                    </div>
+                    <div>
+                        <label for="guest-table-input" class="block text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Table / Seating Area (Optional)</label>
+                        <input type="text" id="guest-table-input" placeholder="e.g. Garden Table 3" class="w-full bg-slate-100 dark:bg-obsidian border border-slate-300 dark:border-white/15 focus:border-gold rounded-xl px-3.5 py-2.5 text-sm text-slate-900 dark:text-white outline-none">
+                    </div>
+                    <div>
+                        <label for="guest-suggestion-input" class="block text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Suggestion or Feedback *</label>
+                        <textarea id="guest-suggestion-input" rows="4" required placeholder="Tell us what drinks, meals, music, or improvements you'd love to see at Brifina Garden..." class="w-full bg-slate-100 dark:bg-obsidian border border-slate-300 dark:border-white/15 focus:border-gold rounded-xl px-3.5 py-2.5 text-sm text-slate-900 dark:text-white outline-none resize-none"></textarea>
+                    </div>
+
+                    <div class="pt-1 flex items-center justify-end gap-2.5">
+                        <button type="button" onclick="closeSuggestionModal()" class="py-2.5 px-4 rounded-xl bg-slate-200 dark:bg-white/10 text-slate-900 dark:text-white text-xs sm:text-sm font-semibold">
+                            Cancel
+                        </button>
+                        <button type="submit" class="py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold flex items-center gap-2 transition shadow-lg shadow-emerald-900/30 cursor-pointer">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                            <span>Send via WhatsApp</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
     <!-- Application Script -->
     <script id="app-state-script">
+        const SUGGESTION_WHATSAPP = "2347046662912";
+
         const DEFAULT_DATA = {
             venue: {
                 name: "Brifina Garden",
@@ -857,9 +924,69 @@
         let searchQuery = '';
         let currentTheme = localStorage.getItem('brifina_garden_theme') || 'dark';
 
-        function pushNavHistory(catId, subId) {
+        function pushNavHistory(catId, subId, modalType = null) {
             if (!window.history || !window.history.pushState) return;
-            window.history.pushState({ catId, subId }, '', window.location.href);
+            window.history.pushState({ catId, subId, modalType }, '', window.location.href);
+        }
+
+        function showToast(message, type = 'gold') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const borderClass = type === 'error' ? 'border-rose-500/60 text-rose-200' : 'border-gold/60 text-slate-900 dark:text-white';
+            toast.className = `glass-card ${borderClass} px-4 py-2.5 rounded-xl text-xs font-medium shadow-xl flex items-center justify-between gap-2 transition-all duration-300 transform translate-y-0 opacity-100`;
+            toast.innerHTML = `<span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.classList.add('opacity-0', '-translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 2400);
+        }
+
+        function openSuggestionModal() {
+            const modal = document.getElementById('suggestion-modal');
+            if (modal.classList.contains('hidden')) {
+                modal.classList.remove('hidden');
+                pushNavHistory(activeCategory, activeSubcat, 'suggestion');
+                setTimeout(() => {
+                    const input = document.getElementById('guest-suggestion-input');
+                    if (input) input.focus();
+                }, 50);
+            }
+        }
+
+        function closeSuggestionModal(fromPopstate = false) {
+            const modal = document.getElementById('suggestion-modal');
+            if (modal.classList.contains('hidden')) return;
+            modal.classList.add('hidden');
+            if (!fromPopstate && window.history.state && window.history.state.modalType === 'suggestion') {
+                window.history.back();
+            }
+        }
+
+        function submitSuggestionWhatsApp(event) {
+            event.preventDefault();
+            const nameVal = document.getElementById('guest-name-input').value.trim();
+            const tableVal = document.getElementById('guest-table-input').value.trim();
+            const suggestionVal = document.getElementById('guest-suggestion-input').value.trim();
+
+            if (!suggestionVal) {
+                showToast('Please enter a suggestion first.', 'error');
+                return;
+            }
+
+            let msg = `*GUEST SUGGESTION — ${menuData.venue.name.toUpperCase()}*\n`;
+            msg += `Venue: ${menuData.venue.address}\n`;
+            if (nameVal) msg += `Guest: ${nameVal}\n`;
+            if (tableVal) msg += `Table / Area: ${tableVal}\n`;
+            msg += `------------------------------\n`;
+            msg += `${suggestionVal}`;
+
+            const url = `https://wa.me/${SUGGESTION_WHATSAPP}?text=${encodeURIComponent(msg)}`;
+            window.open(url, '_blank');
+
+            document.getElementById('suggestion-form').reset();
+            closeSuggestionModal();
+            showToast('Opening WhatsApp to send your suggestion...');
         }
 
         function setTheme(theme) {
@@ -1120,6 +1247,12 @@
         }
 
         window.addEventListener('popstate', (event) => {
+            const suggestionModal = document.getElementById('suggestion-modal');
+            if (suggestionModal && !suggestionModal.classList.contains('hidden')) {
+                closeSuggestionModal(true);
+                return;
+            }
+
             const state = event.state;
             if (state && state.catId) {
                 activeCategory = state.catId;
@@ -1137,7 +1270,7 @@
             setTheme(currentTheme);
 
             if (window.history && window.history.replaceState) {
-                window.history.replaceState({ catId: 'home', subId: 'all' }, '', window.location.href);
+                window.history.replaceState({ catId: 'home', subId: 'all', modalType: null }, '', window.location.href);
             }
 
             const searchInput = document.getElementById('search-input');
