@@ -270,22 +270,27 @@
                 {
                     id: "drinks",
                     title: "Drinks",
-                    subtitle: "Beer, Wine, Spirits & Soft Drinks",
+                    subtitle: "Beer, Wine, Spirits, Traditional & Soft Drinks",
                     icon: "wine",
                     hours: "12:00 PM – Dawn",
                     subcategories: [
                         { id: "beer", title: "Beer" },
                         { id: "spirit", title: "Whiskey & Spirits" },
                         { id: "wine", title: "Champagnes & Wines" },
-                        { id: "soft-drink", title: "Soft Drink & Energy Drink" }
+                        { id: "soft-drink", title: "Soft Drink & Energy Drink" },
+                        { id: "traditional-drinks", title: "Traditional Drinks" }
                     ]
                 },
                 {
                     id: "kitchen",
                     title: "Kitchen",
-                    subtitle: "Grills, Pepper Soup, Suya & Local Dishes",
+                    subtitle: "Brifina Kitchen & Jamin Kitchen Specialties",
                     icon: "utensils",
-                    hours: "1:00 PM – 11:30 PM"
+                    hours: "1:00 PM – 11:30 PM",
+                    subcategories: [
+                        { id: "brifina-kitchen", title: "Brifina Kitchen" },
+                        { id: "jamin-kitchen", title: "Jamin kitchen" }
+                    ]
                 },
                 {
                     id: "minimart",
@@ -455,6 +460,10 @@
                     id: "s13", category: "drinks", subcat: "spirit", name: "Martel", price: 80000, badge: "Cognac",
                     image: "https://i.postimg.cc/nhWs23B7/images(72).jpg", desc: "Martell Cognac."
                 },
+                {
+                    id: "s14", category: "drinks", subcat: "spirit", name: "Black Bullet", price: 2000, badge: "Vodka",
+                    image: "https://i.postimg.cc/rp5WBjbk/black-bullect-drink-vodka-scaled-1.jpg", desc: "Black Bullet vodka drink."
+                },
 
                 // CHAMPAGNES & WINES
                 {
@@ -516,11 +525,11 @@
                     image: "https://i.postimg.cc/K81J8YF1/images(25).jpg", desc: "Sparkling pear fruit drink."
                 },
                 {
-                    id: "sd5", category: "drinks", subcat: "soft-drink", name: "Hollandia", price: 3500, badge: "Drink",
+                    id: "sd5", category: "drinks", subcat: "soft-drink", name: "Hollandia", price: 3000, badge: "Drink",
                     image: "https://i.postimg.cc/Kj2PDxCL/images(76).jpg", desc: "Hollandia dairy drink."
                 },
                 {
-                    id: "sd6", category: "drinks", subcat: "soft-drink", name: "Exotic", price: 3500, badge: "Drink",
+                    id: "sd6", category: "drinks", subcat: "soft-drink", name: "Exotic", price: 3000, badge: "Drink",
                     image: "https://i.postimg.cc/kGmQvqLx/images(77).jpg", desc: "Exotic fruit juice."
                 },
                 {
@@ -540,85 +549,125 @@
                     image: "https://i.postimg.cc/PJjWQT0P/images(81).jpg", desc: "Ceda yogurt 50cl."
                 },
 
-                // Kitchen
+                // TRADITIONAL DRINKS
                 {
-                    id: "k1", category: "kitchen", name: "Boiled or fried yam served with egg sauce", price: 4000, badge: "Kitchen",
+                    id: "td1", category: "drinks", subcat: "traditional-drinks", name: "Palm wine (per cup)", price: 3000, badge: "Traditional",
+                    image: "https://i.postimg.cc/sfHDs3Ks/322120573-1796545187632004.jpg", desc: "Fresh traditional palm wine per cup."
+                },
+
+                // BRIFINA KITCHEN
+                {
+                    id: "bk1", category: "kitchen", subcat: "brifina-kitchen", name: "Peppered goat meat", price: 4500, badge: "Brifina Special",
+                    image: "https://i.postimg.cc/N0RT3DVf/373362199-1796501545321021.jpg", desc: "Spicy peppered goat meat."
+                },
+                {
+                    id: "bk2", category: "kitchen", subcat: "brifina-kitchen", name: "Isi-ewu", price: 14000, badge: "Brifina Special",
+                    image: "https://i.postimg.cc/Z5Gps2f5/4ecbdb72-34ae-422a-aabb-6c431ef06c0c.jpg", desc: "Traditional Igbo spicy goat head delicacy."
+                },
+                {
+                    id: "bk3", category: "kitchen", subcat: "brifina-kitchen", name: "Nkwobi", price: 4500, badge: "Brifina Special",
+                    image: "https://i.postimg.cc/N0RT3DV0/nkobi.png", desc: "Spicy cow foot delicacy in rich palm oil sauce."
+                },
+                {
+                    id: "bk4", category: "kitchen", subcat: "brifina-kitchen", name: "Goat meat pepper soup", price: 4500, badge: "Hot & Spicy",
+                    image: "https://i.postimg.cc/g03RCs52/942770192-1796501312395616.jpg", desc: "Aromatic spiced goat meat pepper soup."
+                },
+                {
+                    id: "bk5", category: "kitchen", subcat: "brifina-kitchen", name: "Peppered snail", price: 4500, badge: "Brifina Special",
+                    image: "https://i.postimg.cc/Bv2DrpyS/haddicious-peppered-snail-sauce.jpg", desc: "Savory peppered African giant snail."
+                },
+                {
+                    id: "bk6", category: "kitchen", subcat: "brifina-kitchen", name: "Snail vegetable", price: 4500, badge: "Traditional",
+                    image: "https://i.postimg.cc/fRGmqpHW/images(151).jpg", desc: "Rich vegetable dish prepared with snail."
+                },
+                {
+                    id: "bk7", category: "kitchen", subcat: "brifina-kitchen", name: "Dry fish vegetable (Mangala)", price: 4500, badge: "Traditional",
+                    image: "https://i.postimg.cc/Xv9FRLh3/images(153).jpg", desc: "Traditional vegetable dish with Mangala dry fish."
+                },
+                {
+                    id: "bk8", category: "kitchen", subcat: "brifina-kitchen", name: "Pork meat (per one)", price: 200, badge: "Grill",
+                    image: "https://i.postimg.cc/TPnmz0Sf/salt-pepper-pork-chop-bites-07894-500x500.jpg", desc: "Seasoned pork meat per piece."
+                },
+
+                // JAMIN KITCHEN
+                {
+                    id: "k1", category: "kitchen", subcat: "jamin-kitchen", name: "Boiled or fried yam served with egg sauce", price: 4000, badge: "Kitchen",
                     image: "https://i.postimg.cc/s2XZFBsh/3328589-1671632021-367-original(1).jpg", desc: "Served with rich egg sauce."
                 },
                 {
-                    id: "k2", category: "kitchen", name: "Noodles and egg", price: 4000, badge: "Kitchen",
+                    id: "k2", category: "kitchen", subcat: "jamin-kitchen", name: "Noodles and egg", price: 4000, badge: "Kitchen",
                     image: "https://i.postimg.cc/7LyqDLJP/Whats-App-Image-2022-10-15-at-10-33-00-AM-1.jpg", desc: "Hot noodles prepared with fresh eggs."
                 },
                 {
-                    id: "k3", category: "kitchen", name: "Jellof rice, fried rice, white rice & stew/sauce with any protein of your choice", price: 7000, badge: "Special",
+                    id: "k3", category: "kitchen", subcat: "jamin-kitchen", name: "Jellof rice, fried rice, white rice & stew/sauce with any protein of your choice", price: 7000, badge: "Special",
                     image: "https://i.postimg.cc/5t6BmKj1/images(38).jpg", desc: "Served with choice of protein."
                 },
                 {
-                    id: "k4", category: "kitchen", name: "Coconut rice with any protein of your choice", price: 9000, badge: "Special",
+                    id: "k4", category: "kitchen", subcat: "jamin-kitchen", name: "Coconut rice with any protein of your choice", price: 9000, badge: "Special",
                     image: "https://i.postimg.cc/wB7Xk43z/images(39).jpg", desc: "Rich coconut rice served with protein."
                 },
                 {
-                    id: "k5", category: "kitchen", name: "Rice & stew only", price: 3000, badge: "Kitchen",
+                    id: "k5", category: "kitchen", subcat: "jamin-kitchen", name: "Rice & stew only", price: 3000, badge: "Kitchen",
                     image: "https://i.postimg.cc/9fsyHvCc/Screenshot-20261117-142038.jpg", desc: "Plain rice with local stew."
                 },
                 {
-                    id: "k6", category: "kitchen", name: "oha, okro & bitter leaf soup with any protein of your choice (chicken, goat meat, beef, dry fish, cat fish)", price: 7000, badge: "Traditional",
+                    id: "k6", category: "kitchen", subcat: "jamin-kitchen", name: "oha, okro & bitter leaf soup with any protein of your choice (chicken, goat meat, beef, dry fish, cat fish)", price: 7000, badge: "Traditional",
                     image: "https://i.postimg.cc/BvXTC7t4/images(36).jpg", desc: "Traditional soup with meat/fish and choice of swallow."
                 },
                 {
-                    id: "k7", category: "kitchen", name: "Coslow", price: 2000, badge: "Side",
+                    id: "k7", category: "kitchen", subcat: "jamin-kitchen", name: "Coslow", price: 2000, badge: "Side",
                     image: "https://i.postimg.cc/LXjZycS5/images(44).jpg", desc: "Fresh creamy coleslaw."
                 },
                 {
-                    id: "k8", category: "kitchen", name: "Chicken only", price: 6500, badge: "Protein",
+                    id: "k8", category: "kitchen", subcat: "jamin-kitchen", name: "Chicken only", price: 6500, badge: "Protein",
                     image: "https://i.postimg.cc/bvjq8vSf/photo-01hrj90qyf223tz5qn91wcbhaj.webp", desc: "Portion of seasoned chicken."
                 },
                 {
-                    id: "k9", category: "kitchen", name: "Semo only", price: 2000, badge: "Swallow",
+                    id: "k9", category: "kitchen", subcat: "jamin-kitchen", name: "Semo only", price: 2000, badge: "Swallow",
                     image: "https://i.postimg.cc/7LyqDLGF/images(83).jpg", desc: "Freshly prepared semovita."
                 },
                 {
-                    id: "k10", category: "kitchen", name: "Garri only", price: 2000, badge: "Swallow",
+                    id: "k10", category: "kitchen", subcat: "jamin-kitchen", name: "Garri only", price: 2000, badge: "Swallow",
                     image: "https://i.postimg.cc/jjrRKjnK/images(82).jpg", desc: "Smooth eba (garri)."
                 },
                 {
-                    id: "k11", category: "kitchen", name: "Yam poundo only", price: 2000, badge: "Swallow",
+                    id: "k11", category: "kitchen", subcat: "jamin-kitchen", name: "Yam poundo only", price: 2000, badge: "Swallow",
                     image: "https://i.postimg.cc/7LyqDLGF/images(83).jpg", desc: "Pounded yam."
                 },
                 {
-                    id: "k12", category: "kitchen", name: "Egg only", price: 1000, badge: "Side",
+                    id: "k12", category: "kitchen", subcat: "jamin-kitchen", name: "Egg only", price: 1000, badge: "Side",
                     image: "https://i.postimg.cc/bvsxRVdc/images(42).jpg", desc: "Fried or boiled egg."
                 },
                 {
-                    id: "k13", category: "kitchen", name: "Spaghetti only", price: 3000, badge: "Kitchen",
+                    id: "k13", category: "kitchen", subcat: "jamin-kitchen", name: "Spaghetti only", price: 3000, badge: "Kitchen",
                     image: "https://i.postimg.cc/PqkdhqvT/jollof-spaghetti-24.jpg", desc: "Prepared spaghetti."
                 },
                 {
-                    id: "k14", category: "kitchen", name: "Cat fish pepper soup (Body)", price: 4000, badge: "Fish",
+                    id: "k14", category: "kitchen", subcat: "jamin-kitchen", name: "Cat fish pepper soup (Body)", price: 4000, badge: "Fish",
                     image: "https://i.postimg.cc/jjrRKjnr/Nigerian-Catfish-peppersoup-warri-version.jpg", desc: "Catfish pepper soup body cut."
                 },
                 {
-                    id: "k15", category: "kitchen", name: "Cat fish pepper soup (Head)", price: 5000, badge: "Fish",
+                    id: "k15", category: "kitchen", subcat: "jamin-kitchen", name: "Cat fish pepper soup (Head)", price: 5000, badge: "Fish",
                     image: "https://i.postimg.cc/TPwW8yfb/images(84).jpg", desc: "Catfish pepper soup head portion."
                 },
                 {
-                    id: "k17", category: "kitchen", name: "Chicken vegetable", price: 6500, badge: "Soup",
+                    id: "k17", category: "kitchen", subcat: "jamin-kitchen", name: "Chicken vegetable", price: 6500, badge: "Soup",
                     image: "https://i.postimg.cc/vmcrv2DG/images(34).jpg", desc: "Vegetable soup with chicken."
                 },
                 {
-                    id: "k18", category: "kitchen", name: "Chicken pepper soup", price: 6500, badge: "Hot & Spicy",
+                    id: "k18", category: "kitchen", subcat: "jamin-kitchen", name: "Chicken pepper soup", price: 6500, badge: "Hot & Spicy",
                     image: "https://i.postimg.cc/brTXkRkB/images(147).jpg", desc: "Hot spiced chicken pepper soup."
                 },
                 {
-                    id: "k19", category: "kitchen", name: "Peppered chicken", price: 6500, badge: "Special",
+                    id: "k19", category: "kitchen", subcat: "jamin-kitchen", name: "Peppered chicken", price: 6500, badge: "Special",
                     image: "https://i.postimg.cc/0NbYCXr8/images(35).jpg", desc: "Spicy peppered chicken pieces."
                 },
                 {
-                    id: "k19b", category: "kitchen", name: "Barbecue", price: 19000, badge: "Special",
+                    id: "k19b", category: "kitchen", subcat: "jamin-kitchen", name: "Barbecue", price: 19000, badge: "Special",
                     image: "https://i.postimg.cc/HLx7GJd8/images(85).jpg", desc: "Delicious grilled barbecue."
                 },
                 {
-                    id: "k20", category: "kitchen", name: "Takeaway pack", price: 300, badge: "Packing",
+                    id: "k20", category: "kitchen", subcat: "jamin-kitchen", name: "Takeaway pack", price: 300, badge: "Packing",
                     image: "https://i.postimg.cc/MZMWhyDJ/Food-Grade-Black-PP-Microwavable-Takeaway-Container-for-Food-Packaging.jpg", desc: "Takeaway food container."
                 },
 
@@ -904,7 +953,7 @@
                     image: "https://i.postimg.cc/fTK683Fx/Screenshot-20261117-173918.jpg", desc: "Butter bake cookies."
                 },
                 {
-                    id: "m69", category: "minimart", subcat: "groceries", name: "Nescafe", price: 500, badge: "Groceries",
+                    id: "m69", category: "minimart", subcat: "groceries", name: "Nescafe", price: 350, badge: "Groceries",
                     image: "https://i.postimg.cc/x132mxGk/nestle-nescafe-3-in-1-original-25g.png", desc: "Nescafe classic coffee sachet."
                 },
                 {
@@ -914,6 +963,14 @@
                 {
                     id: "m71", category: "minimart", subcat: "groceries", name: "Milk", price: 350, badge: "Groceries",
                     image: "https://i.postimg.cc/sfBSH3cx/image.jpg", desc: "Creamy powdered milk sachet."
+                },
+                {
+                    id: "m72", category: "minimart", subcat: "toiletries", name: "Pear baby oil", price: 2900, badge: "Toiletries",
+                    image: "https://i.postimg.cc/fWqTDM5w/610Nz-NDWz-JL-AC-UF894-1000-QL80.jpg", desc: "Pear baby oil."
+                },
+                {
+                    id: "m73", category: "minimart", subcat: "toiletries", name: "Cussons wipes", price: 1000, badge: "Toiletries",
+                    image: "https://i.postimg.cc/zD2X8qpN/1(4).jpg", desc: "Cussons baby wipes."
                 }
             ]
         };
